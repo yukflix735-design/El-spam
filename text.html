@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpamText Ultimate El spam 💎</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+        :root {
+            --bg: #09090b;
+            --panel: #18181b;
+            --border: #27272a;
+            --accent: #a855f7;
+            --accent-glow: rgba(168, 85, 247, 0.4);
+            --text: #f4f4f5;
+            --text-muted: #71717a;
+            --premium: #f59e0b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            align-self: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            font-weight: 800;
+            background: linear-gradient(to right, #c084fc, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        .input-group { margin-bottom: 18px; }
+        label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        input, textarea {
+            width: 100%; padding: 14px 16px; background: #09090b; border: 1px solid var(--border);
+            border-radius: 12px; color: var(--text); font-size: 0.95rem; box-sizing: border-box; transition: all 0.3s ease;
+        }
+        input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 10px var(--accent-glow); }
+
+        .flex-row { display: flex; gap: 12px; }
+        .flex-row .input-group { flex: 1; }
+
+        /* Lock Overlay Panel */
+        .premium-lock-panel {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px dashed #ef4444;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .lock-title { color: #ef4444; font-weight: 800; font-size: 0.95rem; margin-bottom: 5px; }
+        .lock-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+
+        .btn {
+            padding: 12px 20px; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.3s;
+        }
+        .btn-wa { background: #25d366; color: white; width: 100%; }
+        .btn-wa:hover { background: #1ebd58; box-shadow: 0 0 15px rgba(37, 211, 102, 0.4); }
+
+        /* Hasil List Style LingoJam */
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .font-card {
+            background: #09090b;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.2s;
+        }
+        .font-card:hover { transform: translateY(-2px); border-color: #3f3f46; }
+        
+        .font-card.premium-style {
+            border-color: rgba(245, 158, 11, 0.3);
+            background: linear-gradient(135deg, #09090b 0%, #1c150c 100%);
+        }
+
+        .font-info { display: flex; flex-direction: column; gap: 4px; width: 75%; }
+        .font-name { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+        .font-preview { font-size: 1.05rem; color: var(--text); word-break: break-all; font-family: monospace; }
+        
+        .premium-tag {
+            background: var(--premium); color: #000; font-size: 0.6rem; font-weight: 800; 
+            padding: 2px 6px; border-radius: 4px; width: max-content; margin-bottom: 2px;
+        }
+
+        .btn-copy {
+            background: #27272a; color: var(--text); font-size: 0.8rem; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font-weight: 600;
+        }
+        .btn-copy:hover { background: var(--text); color: #000; }
+
+        .toast { position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 12px 24px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; transition: 0.3s; z-index: 100; }
+        .toast.show { bottom: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>SPAM TEXT EL SPAM 🦠</h2>
+    
+    <!-- Akses Khusus premim -->
+    <div class="input-group">
+        <label>Kode Akses</label>
+        <input type="text" id="user-gate" placeholder="Ketik kode rahasia..." oninput="checkFatihSistem()">
+    </div>
+
+    <div class="flex-row">
+        <div class="input-group">
+            <label>Teks Utama</label>
+            <input type="text" id="text-input" value="asw" placeholder="Ketik kalimat..." oninput="generateLingoSpam()">
+        </div>
+        <div class="input-group" style="max-width: 110px;">
+            <label>Jumlah Spam</label>
+            <input type="number" id="count-input" value="30" min="1" max="1000" oninput="generateLingoSpam()">
+        </div>
+    </div>
+
+    <!-- PANEL JEBAKAN LOCK (Buat user biasa) -->
+    <div id="lock-zone" class="premium-lock-panel">
+        <div class="lock-title">💎 FITUR PREMIUM TERKUNCI! 🔒</div>
+        <div class="lock-desc">Selesaikan share ke WhatsApp sebanyak 3 kali untuk membuka 20+ Text Style Premium!</div>
+        <button class="btn btn-wa" onclick="prosesShareWA()">SHARE KE WHATSAPP (<span id="share-count">0</span>/3)</button>
+    </div>
+
+    <label style="margin-top: 20px; display: block;">Hasil Live Preview (Klik salin di kanan):</label>
+    
+    <!-- BOX DAFTAR HASIL FONT -->
+    <div class="results-list" id="results-box"></div>
+</div>
+
+<div class="toast" id="toast-msg"></div>
+
+<script>
+    let totalShare = 0;
+    let isFatihBypass = false;
+
+    // DATABASE UNICODE MAPS ASLI (Mengubah Abjad Secara Total)
+    const maps = {
+        gothic: {'a':'𝔞','b':'𝔟','c':'𝔠','d':'𝔡','e':'𝔢','f':'𝔣','g':'𝔤','h':'𝔥','i':'𝔦','j':'𝔧','k':'𝔨','l':'𝔩','m':'𝔪','n':'𝔫','o':'𝔬','p':'𝔭','q':'𝔮','r':'𝔯','s':'𝔰','t':'𝔱','u':'𝔲','v':'𝔳','w':'𝔴','x':'𝔵','y':'𝔶','z':'𝔷','A':'𝔄','B':'𝔅','C':'𝔖','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔊','H':'ℌ','I':'ℑ','J':'𝔍','K':'𝔎','L':'𝔏','M':'𝔐','N':'𝔝','O':'𝔒','P':'𝔓','Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔚','V':'𝔜','W':'𝔚','X':'𝔛','Y':'𝔜','Z':'ℨ'},
+        bubble: {'a':'ⓐ','b':'ⓑ','c':'ⓒ','d':'ⓓ','e':'ⓔ','f':'ⓕ','g':'ⓖ','h':'ⓗ','i':'ⓘ','j':'ⓙ','k':'ⓚ','l':'ⓛ','m':'ⓜ','n':'ⓝ','o':'ⓞ','p':'ⓟ','q':'ⓠ','r':'ⓡ','s':'ⓢ','t':'ⓣ','u':'ⓤ','v':'ⓥ','w':'ⓦ','x':'ⓧ','y':'ⓨ','z':'ⓩ','A':'Ⓐ','B':'Ⓑ','C':'Ⓒ','D':'Ⓓ','E':'Ⓔ','F':'Ⓕ','G':'Ⓖ','H':'Ⓗ','I':'Ⓘ','J':'Ⓙ','K':'Ⓚ','L':'Ⓛ','M':'Ⓜ','N':'Ⓝ','O':'Ⓞ','P':'Ⓟ','Q':'Ⓠ','R':'Ⓡ','S':'Ⓢ','T':'Ⓣ','U':'Ⓤ','V':'Ⓥ','W':'Ⓦ','X':'Ⓧ','Y':'Ⓨ','Z':'Ⓩ'},
+        box: {'a':'🄰','b':'🄱','c':'🄲','d':'🄳','e':'🄴','f':'🄵','g':'🄶','h':'🄷','i':'🄸','j':'🄹','k':'🄺','l':'🄻','m':'🄼','n':'🄽','o':'🄾','p':'🄿','q':'🅀','r':'🅁','s':'🅂','t':'🅃','u':'🅄','v':'🅆','w':'🅆','x':'🅇','y':'🅈','z':'🅉'},
+        italic: {'a':'𝘢','b':'𝘣','c':'𝘤','d':'𝘥','e':'𝘦','f':'𝘧','g':'𝘨','h':'𝘩','i':'𝘪','j':'𝘫','k':'𝘬','l':'𝘭','m':'𝘮','n':'𝘯','o':'𝘰','p':'𝘱','q':'𝘲','r':'𝘳','s':'𝘴','t':'𝘵','u':'𝘶','v':'𝘷','w':'𝘸','x':'𝘹','y':'𝘺','z':'𝘲','A':'𝘈','B':'𝘉','C':'𝘊','D':'𝘋','E':'𝘌','F':'𝘍','G':'𝘎','H':'𝘏','I':'𝘐','J':'𝘑','K':'𝘒','L':'𝘓','M':'𝘔','N':'𝘕','O':'𝘖','P':'𝘗','Q':'𝘘','R':'𝘙','S':'𝘚','T':'𝘛','U':'𝘜','V':'𝘝','W':'𝘞','X':'𝘟','Y':'𝘠','Z':'𝘡'},
+        boldscript: {'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱','i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹','q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁','y':'𝔂','z':'𝔃','A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗','I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟','Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'X','Y':'Y','Z':'𝓏'},
+        doubleStruck: {'a':'𝕒','b':'𝕓','c':'𝕔','d':'𝕕','e':'𝕖','f':'𝕗','g':'𝕘','h':'𝕙','i':'𝕚','j':'𝕛','k':'𝕜','l':'𝕝','m':'𝕞','n':'𝕟','o':'𝕠','p':'𝕡','q':'𝕢','r':'𝕣','s':'𝕤','t':'𝕥','u':'𝕦','v':'𝕧','w':'𝕨','x':'𝕩','y':'𝕪','z':'𝕫','A':'𝔸','B':'𝔹','C':'ℂ','D':'𝔻','E':'𝔼','F':'𝕎','G':'𝔾','H':'ℍ','I':'𝕀','J':'𝕁','K':'𝕂','L':'𝕃','M':'𝕄','N':'ℕ','O':'𝕆','P':'ℙ','Q':'ℚ','R':'ℝ','S':'𝕊','T':'𝕋','U':'𝕌','V':'𝕍','W':'𝕎','X':'𝕏','Y':'𝕐','Z':'ℤ'},
+        smallCaps: {'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'}
+    };
+
+    function applyMap(text, map) {
+        return text.split('').map(c => map[c] || c).join('');
+    }
+
+    // CHECK BYPASS FATIH (MIE AYAM)
+    function checkFatihSistem() {
+        const inputVal = document.getElementById('user-gate').value.toLowerCase().trim();
+        if (inputVal === "mie ayam") {
+            isFatihBypass = true;
+            document.getElementById('user-gate').style.borderColor = "#10b981";
+            document.getElementById('lock-zone').style.display = 'none';
+            showToast("Fitur Premium Terbuka Otomatis Tanpa Share! 🍜🔥", "#10b981");
+            generateLingoSpam();
+        }
+    }
+
+    function prosesShareWA() {
+        totalShare++;
+        document.getElementById('share-count').innerText = totalShare;
+        const urlWeb = window.location.href;
+        window.open(`https://api.whatsapp.com/send?text=Web%20Spam%20Text%20LingoJam%20Keren%20Bisa%20Copas%20Font%20Asli:%20${encodeURIComponent(urlWeb)}`, '_blank');
+
+        if (totalShare >= 3) {
+            document.getElementById('lock-zone').style.display = 'none';
+            showToast("Selamat! Seluruh 20+ Font Premium Kebuka! 🎉", "#10b981");
+            generateLingoSpam();
+        } else {
+            showToast(`Berhasil share! Kurang ${3 - totalShare} kali lagi.`, "#a855f7");
+        }
+    }
+
+    // ENGINE LIVE PREVIEW
+    function generateLingoSpam() {
+        let text = document.getElementById('text-input').value;
+        let count = parseInt(document.getElementById('count-input').value);
+        const resultsBox = document.getElementById('results-box');
+
+        if(isNaN(count) || count < 1) { count = 1; }
+        if(count > 1000) { count = 1000; document.getElementById('count-input').value = 1000; }
+
+        if(text === "") {
+            resultsBox.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:20px; font-size:0.9rem;">Ketik kata di atas untuk memuat style...</div>`;
+            return;
+        }
+
+        // Font Biasa (Free) - Tetep ada Strikethrough Asli Kesukaan Lu
+        let fontStyles = [
+            { id: 'strike', name: 'Teks Coret (Strikethrough) 🔥', val: text.split('').map(c => c + '\u0336').join('') },
+            { id: 'bold', name: 'WhatsApp Bold Style', val: `**${text}**` },
+            { id: 'italic_md', name: 'WhatsApp Italic Style', val: `*${text}*` },
+            { id: 'space', name: 'A e s t h e t i c  W i d e', val: text.split('').join(' ') },
+            { id: 'overline', name: 'Garis Atas (Overline)', val: text.split('').map(c => c + '\u0305').join('') }
+        ];
+
+        // Font Premium (Beneran Ganti Abjad Unicode)
+        if (isFatihBypass || totalShare >= 3) {
+            fontStyles.push(
+                { id: 'luxitalic', name: '𝘓𝘶𝘹𝘶𝘳𝘺 Luxury Italic Pro', val: applyMap(text, maps.italic), premium: true },
+                { id: 'boldscript', name: '𝓒𝓾𝓻𝓼𝓲𝓿𝓮 Bold Script Glamour', val: applyMap(text, maps.boldscript), premium: true },
+                { id: 'double', name: '𝕒𝕤𝕨 Double Struck Outline', val: applyMap(text, maps.doubleStruck), premium: true },
+                { id: 'smallcaps', name: 'ᴀsᴡ Small Caps Elegant', val: applyMap(text, maps.smallCaps), premium: true },
+                { id: 'gothic', name: '𝔉 Fraktur Gothic Medieval', val: applyMap(text, maps.gothic), premium: true },
+                { id: 'bubble', name: 'ⓐ Bubble Circle Aesthetic', val: applyMap(text, maps.bubble), premium: true },
+                { id: 'box', name: '🄰 Boxed Square Terminal', val: applyMap(text, maps.box), premium: true },
+                { id: 'cyber', name: '⚡ Cyberpunk Special ⚡', val: `⚡ ${applyMap(text, maps.smallCaps)} ⚡`, premium: true },
+                { id: 'angel', name: '👼 Angel Wings Choir 👼', val: `👼 ✧ ${applyMap(text, maps.italic)} ✧ 👼`, premium: true }
+            );
+        }
+
+        // Render ke HTML
+        resultsBox.innerHTML = "";
+        
+        fontStyles.forEach(style => {
+            let hasilSpamFull = new Array(count).fill(style.val).join(" ");
+            let card = document.createElement('div');
+            card.className = "font-card" + (style.premium ? " premium-style" : "");
+            
+            card.innerHTML = `
+                <div class="font-info">
+                    ${style.premium ? '<span class="premium-tag">PREMIUM STYLE</span>' : ''}
+                    <span class="font-name">${style.name}</span>
+                    <span class="font-preview"></span>
+                </div>
+                <button class="btn-copy">Salin 📋</button>
+            `;
+            
+            card.querySelector('.font-preview').innerText = hasilSpamFull.substring(0, 120) + (hasilSpamFull.length > 120 ? '...' : '');
+            
+            // Logika salin instan teks panjang
+            card.querySelector('.btn-copy').onclick = function() {
+                const dummy = document.createElement('textarea');
+                dummy.value = hasilSpamFull;
+                document.body.appendChild(dummy);
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showToast("Teks spam premium disalin! Gila lu ya 📋🔥", "#10b981");
+            };
+
+            resultsBox.appendChild(card);
+        });
+    }
+
+    function showToast(msg, color) {
+        const toast = document.getElementById('toast-msg');
+        toast.innerText = msg;
+        toast.style.background = color;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    generateLingoSpam();
+</script>
+</body>
+</html>
